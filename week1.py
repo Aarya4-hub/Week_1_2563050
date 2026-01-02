@@ -1,0 +1,63 @@
+import tkinter as tk 
+root=tk.Tk()
+root.config(bg="pink")
+label=tk.Label(root,text="                     Student Grade Calculator                   ",fg="red",font=("Arial",30))
+label.pack(padx=10,pady=10)
+label2=tk.Label(root,text="Select obtained marks of Subject 1  ",fg="blue",font=("Arial",10)) 
+label2.pack(padx=5)
+sp1=tk.Spinbox(root,from_=1,to=100,bg="lavender")
+sp1.pack(pady=8)
+label3=tk.Label(root,text="Select obtained marks of Subject 2  ",fg="blue",font=("Arial",10)) 
+label3.pack(padx=5)
+sp2=tk.Spinbox(root,from_=1,to=100,bg="lavender")
+sp2.pack(pady=8)
+label4=tk.Label(root,text="Select obtained marks of Subject 3  ",fg="blue",font=("Arial",10)) 
+label4.pack(padx=5)
+sp3=tk.Spinbox(root,from_=1,to=100,bg="lavender")
+sp3.pack(pady=8)
+def get_total():
+    m1=int(sp1.get())
+    m2=int(sp2.get())
+    m3=int(sp3.get())
+    total=(m1+m2+m3)
+    label4.config(text=f" Total of the 3 Subject Marks is :{total}")  
+btn1=tk.Button(root,text="Calculate Total",command=get_total,fg="purple")
+btn1.pack(pady=15)
+label4=tk.Label(root,text="",fg="purple")
+label4.pack(pady=10)
+def get_avg():
+    m1=int(sp1.get())
+    m2=int(sp2.get())
+    m3=int(sp3.get())
+    total=(m1+m2+m3)
+    avg=float(total/3)
+    label5.config(text=f" Average of the 3 Subject Marks is :{avg}")  
+btn2=tk.Button(root,text="Calculate Average",command=get_avg,fg="purple")
+btn2.pack(pady=10)
+label5=tk.Label(root,text="",fg="purple")
+label5.pack(pady=10)
+def get_grade():
+    m1=int(sp1.get())
+    m2=int(sp2.get())
+    m3=int(sp3.get())
+    total=(m1+m2+m3)
+    avg=float(total/3)
+    if avg<0 or avg>100:
+        label6.config(text="Invalid Marks You have Entered")
+    elif avg>=50 and avg<60:
+        label6.config(text="D")
+    elif avg>=60 and avg<70:
+        label6.config(text="C")
+    elif avg>=70 and avg<80:
+        label6.config(text="B") 
+    elif avg>=80 and avg<90:
+        label6.config(text="A")  
+    elif avg>=90 and avg<100:
+        label6.config(text="O")    
+    else:
+        label6.config(text="Fail")                  
+btn3=tk.Button(root,text="Show Grade",command=get_grade,fg="purple")
+btn3.pack(pady=10)
+label6=tk.Label(root,text="",fg="purple")
+label6.pack(pady=10)
+root.mainloop()
